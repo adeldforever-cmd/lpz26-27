@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Конструктор | Создай Макс-бота с нейросетью за 34 занятия</title>
+    <meta name="description" content="AI-Конструктор: Создай Макс-бота с нейросетью за 34 занятия. Без опыта программирования → с продуктом в портфолио">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="w.css">
+</head>
+<body>
+    <div class="noise"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- ========== ХЕДЕР ========== -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">A</div>
+                    <span class="logo-text">AI-Конструктор</span>
+                </div>
+                <nav class="nav">
+                    <a href="#about">О кружке</a>
+                    <a href="#plan">План</a>
+                    <a href="#goals">Цели</a>
+                    <a href="#contacts">Контакты</a>
+                </nav>
+                <button class="btn btn-neon pulse" id="openModalBtn">
+                    <i class="fas fa-rocket"></i> Записаться
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== МОДАЛЬНОЕ ОКНО ЗАПИСИ ========== -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-robot"></i>
+                <h2>Запись на кружок</h2>
+                <p>Оставьте заявку, и мы свяжемся с вами</p>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Ваше имя</label>
+                    <input type="text" id="userName" required placeholder="Иван Петров">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="userEmail" required placeholder="ivan@example.com">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Телефон</label>
+                    <input type="tel" id="userPhone" placeholder="+7 (999) 123-45-67">
+                </div>
+                <button type="submit" class="btn btn-neon btn-full">
+                    <i class="fas fa-paper-plane"></i> Отправить заявку
+                </button>
+            </form>
+            <p class="modal-footer-text">После отправки мы пришлём подтверждение на email</p>
+        </div>
+    </div>
+
+    <!-- ========== HERO СЕКЦИЯ ========== -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="badge-glow"></span>
+                        <i class="fas fa-brain"></i> AI-КОНСТРУКТОР
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="typing-text" id="typingTitle"></span>
+                        <span class="cursor">|</span>
+                    </h1>
+                    <div class="hero-description">
+                        <p class="hero-line"><i class="fas fa-chevron-right"></i> Создай своего Макс-бота с искусственным интеллектом</p>
+                        <p class="hero-line"><i class="fas fa-chevron-right"></i> 34 занятия → 1 живой продукт → Портфолио в резюме</p>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="#plan" class="btn btn-primary">Подробнее</a>
+                        <button class="btn btn-outline" id="openModalBtn2">
+                            <i class="fas fa-calendar-alt"></i> Записаться
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <span class="terminal-dot red"></span>
+                            <span class="terminal-dot yellow"></span>
+                            <span class="terminal-dot green"></span>
+                            <span class="terminal-title">макс_бот.py</span>
+                        </div>
+                        <div class="terminal-content">
+                            <span class="terminal-cursor"></span>
+                        </div>
+                    </div>
+                    <div class="floating-elements">
+                        <div class="float-1"><i class="fas fa-robot"></i></div>
+                        <div class="float-2"><i class="fas fa-brain"></i></div>
+                        <div class="float-3"><i class="fas fa-code"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ЦЕЛИ И ЗАДАЧИ (3 КАРТОЧКИ) ========== -->
+    <section class="goals" id="goals">
+        <div class="container">
+            <h2 class="section-title">Три кита кружка</h2>
+            <div class="goals-grid">
+                <div class="goal-card" data-delay="0">
+                    <div class="goal-icon">
+                        <i class="fas fa-trophy"></i>
+                        <span class="goal-counter">01</span>
+                    </div>
+                    <h3>Продукт, а не оценка</h3>
+                    <p>За 34 занятия ты создашь работающего Макс-бота, который решает реальную проблему</p>
+                </div>
+                <div class="goal-card" data-delay="0.1">
+                    <div class="goal-icon">
+                        <i class="fas fa-layer-group"></i>
+                        <span class="goal-counter">02</span>
+                    </div>
+                    <h3>Актуальный стек</h3>
+                    <p>Python + API + RAG + агенты — именно то, что нужно junior-разработчику в 2026 году</p>
+                </div>
+                <div class="goal-card" data-delay="0.2">
+                    <div class="goal-icon">
+                        <i class="fas fa-briefcase"></i>
+                        <span class="goal-counter">03</span>
+                    </div>
+                    <h3>Портфолио в резюме</h3>
+                    <p>GitHub-репозиторий, скринкаст, сертификат. Покажешь работодателю на собеседовании</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ЧТО ВЫ СОЗДАДИТЕ? ========== -->
+    <section class="product" id="about">
+        <div class="container">
+            <h2 class="section-title">Что вы создадите?</h2>
+            <div class="product-content">
+                <div class="product-demo">
+                    <div class="phone-mockup">
+                        <div class="phone-header">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>@МаксБот</span>
+                            <i class="fas fa-ellipsis-v"></i>
+                        </div>
+                        <div class="phone-messages">
+                            <div class="message bot">
+                                <span class="avatar">🤖</span>
+                                <div class="message-content">
+                                    Привет! Я Макс-бот — твой AI-помощник. Чем могу помочь?
+                                </div>
+                            </div>
+                            <div class="message user">
+                                <div class="message-content">
+                                    Какая завтра первая пара?
+                                </div>
+                                <span class="avatar">👤</span>
+                            </div>
+                            <div class="message bot typing" id="typingMessage">
+                                <span class="avatar">🤖</span>
+                                <div class="message-content">
+                                    <span class="typing-dots">...</span>
+                                </div>
+                            </div>
+                            <div class="message bot" id="responseMessage" style="display: none;">
+                                <span class="avatar">🤖</span>
+                                <div class="message-content">
+                                    Завтра в 9:00 — Программирование
+                                </div>
+                            </div>
+                        </div>
+                        <div class="phone-input">
+                            <span class="input-placeholder">Введите запрос...</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-tech">
+                    <h3>Технологии, которые вы освоите</h3>
+                    <div class="tech-grid">
+                        <div class="tech-item"><i class="fab fa-python"></i> Python</div>
+                        <div class="tech-item"><i class="fas fa-robot"></i> Макс-бот API</div>
+                        <div class="tech-item"><i class="fas fa-brain"></i> YandexGPT</div>
+                        <div class="tech-item"><i class="fab fa-github"></i> GitHub</div>
+                        <div class="tech-item"><i class="fas fa-database"></i> RAG</div>
+                        <div class="tech-item"><i class="fas fa-code"></i> AI Agents</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ПРИМЕРЫ ПРОЕКТОВ (КЕЙСЫ) ========== -->
+    <section class="cases">
+        <div class="container">
+            <h2 class="section-title">Примеры проектов студентов</h2>
+            <div class="cases-grid">
+                <div class="case-card">
+                    <div class="case-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>RaspBot</h3>
+                    <p class="case-problem">Проблема: "Вечно забываю расписание"</p>
+                    <p class="case-solution">Макс-бот присылает расписание на завтра по команде /tomorrow</p>
+                    <div class="case-techs">
+                        <span>Парсинг</span>
+                        <span>YandexGPT</span>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon"><i class="fas fa-chalkboard-user"></i></div>
+                    <h3>ProfHelper</h3>
+                    <p class="case-problem">Проблема: "Преподаватель устал отвечать на одно и то же"</p>
+                    <p class="case-solution">Отвечает на вопросы строго по методичке (RAG)</p>
+                    <div class="case-techs">
+                        <span>Chroma</span>
+                        <span>LLM</span>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon"><i class="fas fa-face-smile"></i></div>
+                    <h3>MemeGen</h3>
+                    <p class="case-problem">Проблема: "Нет мемов под наши внутренние шутки"</p>
+                    <p class="case-solution">Генерирует мемы с лицами студентов (с согласия)</p>
+                    <div class="case-techs">
+                        <span>Midjourney API</span>
+                        <span>AI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ПЛАН (34 ЗАНЯТИЯ) ========== -->
+    <section class="plan" id="plan">
+        <div class="container">
+            <h2 class="section-title">34 шага → 34 результата</h2>
+            <div class="plan-tabs">
+                <button class="tab-btn active" data-tab="module1">Модуль 1<br><span>Инструменты профессионала</span></button>
+                <button class="tab-btn" data-tab="module2">Модуль 2<br><span>Создание Макс-бота</span></button>
+                <button class="tab-btn" data-tab="module3">Модуль 3<br><span>Проектная деятельность</span></button>
+                <button class="tab-btn" data-tab="module4">Модуль 4<br><span>Защита и упаковка</span></button>
+            </div>
+
+            <!-- Модуль 1 -->
+            <div class="plan-content active" id="module1">
+                <div class="lesson-card">
+                    <div class="lesson-number">Занятие №1</div>
+                    <h3>«Как приручить нейросеть?»</h3>
+                    <p><strong>Тип:</strong> Вводная лекция + игра</p>
+                    <p>Знакомство с кружком. Что такое ИИ, чем GenAI отличается от классического ML. Правила безопасности.</p>
+                    <p><strong>Артефакт:</strong> «Мой цифровой профиль»</p>
+                </div>
+                <div class="lesson-card">
+                    <div class="lesson-number">Занятие №2</div>
+                    <h3>«Промпт-баттл: Кто лучший переговорщик?»</h3>
+                    <p><strong>Тип:</strong> Практикум + соревнование</p>
+                    <p>Методики промптинга: RISEN, RTF, техника «роль → контекст → задача → ограничения».</p>
+                    <p><strong>Артефакт:</strong> «Паспорт промптов» my_prompts.md</p>
+                </div>
+                <div class="lesson-card">
+                    <div class="lesson-number">Занятие №3-8</div>
+                    <h3>Текстовые нейросети, генерация картинок, аудио, компьютерное зрение, Excel + ИИ, этика ИИ</h3>
+                    <p><strong>Артефакты:</strong> Конспекты, логотипы, аудиоджинглы, скрипты OCR, графики, памятка по безопасности</p>
+                </div>
+                <div class="lesson-card">
+                    <div class="lesson-number">Занятие №9</div>
+                    <h3>«Промежуточный чекпоинт. Что мы умеем?»</h3>
+                    <p><strong>Тип:</strong> Защита мини-проекта</p>
+                    <p><strong>Артефакт:</strong> Pull Request на GitHub + README.md</p>
+                </div>
+            </div>
+
+            <!-- Модуль 2 -->
+            <div class="plan-content" id="module2">
+                <div class="lesson-card">
+                    <div class="lesson-number">Занятие №10</div>
+                    <h3>«Python с нуля для Макс-бота: Только нужное»</h3>
+                    <p><strong>Артефакт:</strong> Файл hello_bot.py</p>
+                </div>
+                <div class="lesson-card">
+                    <div class="lesson-number">Занятие №11</div>
+                    <h3>«Первый Макс-бот: Эхо»</h3>
+                    <p><strong>Артефакт:</strong> Рабочая ссылка на Макс-бота + код echo_bot.py</p>
+                </div>
+                <div class="lesson-card">
+                    <div class="lesson-number">Занятие №12</div>
+                    <h3>«Подключаем ИИ-мозг: Макс-бот перестаёт быть глупым»</h3>
+                    <p><strong>Артефакт:</strong> Код smart_bot.py</p>
+                </div>
+                <div class="lesson-card">
+                    <div class="lesson-number">Занятие №13-17</div>
+                    <h3>Память для Макс-бота, RAG-системы, кнопки и клавиатуры, AI-агенты, тестирование</h3>
+                    <p><strong>Артефакты:</strong> memory_bot.py, rag_bot.py, menu_bot.py, agent_bot.py, final_bot_safe.py</p>
+                </div>
+            </div>
+
+            <!-- Модуль 3 -->
+            <div class="plan-content" id="module3">
+                <div class="lesson-card">
+                    <div class="lesson-number">Занятие №18-19</div>
+                    <h3>Дизайн-мышление и выбор идеи</h3>
+                    <p><strong>Артефакты:</strong> problems.md, idea.md</p>
+                </div>
+                <div class="lesson-card">
+                    <div class="lesson-number">Занятие №20-21</div>
+                    <h3>Git-дисциплина и проектирование базы знаний</h3>
+                    <p><strong>Артефакты:</strong> Репозиторий на GitHub, папка /data</p>
+                </div>
+                <div class="lesson-card">
+                    <div class="lesson-number">Занятие №22-26</div>
+                    <h3>Интенсивная разработка, тестирование, предзащита</h3>
+                    <p><strong>Артефакты:</strong> Альфа-версия Макс-бота, test_report.md, final_checklist.md</p>
+                </div>
+            </div>
+
+            <!-- Модуль 4 -->
+            <div class="plan-content" id="module4">
+                <div class="lesson-card">
+                    <div class="lesson-number">Занятие №27</div>
+                    <h3>Оформление портфолио: Как продать свой проект</h3>
+                    <p><strong>Артефакт:</strong> Финальный репозиторий на GitHub</p>
+                </div>
+                <div class="lesson-card">
+                    <div class="lesson-number">Занятие №28</div>
+                    <h3>Demo Day "AI Battle": Защита проектов</h3>
+                    <p><strong>Артефакты:</strong> Сертификат, публичная ссылка на Макс-бота, запись защиты</p>
+                </div>
+                <div class="lesson-card">
+                    <div class="lesson-number">Занятие №29-34</div>
+                    <h3>Резервные занятия: Хакерские зачёты и доработка мечты</h3>
+                    <p><strong>Артефакт:</strong> Галерея проектов кружка на GitHub Pages</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ПОЧЕМУ СЕЙЧАС? (ТРЕНДЫ) ========== -->
+    <section class="trends">
+        <div class="container">
+            <h2 class="section-title">Почему сейчас?</h2>
+            <div class="trends-grid">
+                <div class="trend-card">
+                    <div class="trend-number">96%</div>
+                    <p>работодателей в IT ищут сотрудников с навыками работы с GenAI</p>
+                    <span class="trend-source">Coursera, 2025</span>
+                </div>
+                <div class="trend-card">
+                    <div class="trend-number">Топ-1</div>
+                    <p>RAG и агентные системы — тренд 2026 по версии Gartner</p>
+                    <span class="trend-source">Gartner Hype Cycle</span>
+                </div>
+                <div class="trend-card">
+                    <div class="trend-number">Бесплатно</div>
+                    <p>YandexGPT и GigaChat для образования, работают по 152-ФЗ</p>
+                    <span class="trend-source">Импортозамещение</span>
+                </div>
+                <div class="trend-card">
+                    <div class="trend-number">В 3 раза</div>
+                    <p>Выпускники кружков с проектами чаще поступают на IT-специальности</p>
+                    <span class="trend-source">Статистика колледжей</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">Часто задаваемые вопросы</h2>
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>❓ Нужно ли уметь программировать?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Нет. Начнём с промптов и визуальных инструментов, Python будем разбирать с нуля на занятии 10.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>❓ Сколько стоит кружок?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Бесплатно в рамках дополнительного образования колледжа.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>❓ Что если я пропущу занятие?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Все материалы в GitHub, можно наверстать. Есть резервные занятия 29-34.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>❓ Какой итоговый продукт?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Рабочий Макс-бот, который можно показать друзьям и положить в резюме.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>❓ Этот кружок поможет с трудоустройством?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Да. Проект в портфолио + навыки работы с API и LLM — это junior-позиции в 2026 году.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== КОНТАКТЫ ========== -->
+    <section class="contacts" id="contacts">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contacts-content">
+                <div class="teacher-card">
+                    <div class="teacher-avatar">
+                        <i class="fas fa-chalkboard-user"></i>
+                    </div>
+                    <h3>Куприянова Елена Александровна</h3>
+                    <p class="teacher-desc">→ Опыт в IT более 15 лет, веб-разработчик, преподаватель веб-программирования</p>
+                    <p class="teacher-email"><i class="fas fa-envelope"></i> alenakuper1990@gmail.com</p>
+                    <p class="teacher-location"><i class="fas fa-map-marker-alt"></i> Казань, Шигабутдина Марджани 26</p>
+                    <p class="teacher-date"><i class="fas fa-calendar"></i> Старт: с 01.09.2026</p>
+                    <button class="btn btn-neon" id="telegramBtn">
+                        <i class="fab fa-telegram"></i> Спросить у преподавателя в Telegram
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ФУТЕР ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#">Документация программы</a>
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">GitHub кружка</a>
+                </div>
+                <div class="footer-copyright">
+                    <p>© 2026 AI-Конструктор. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
